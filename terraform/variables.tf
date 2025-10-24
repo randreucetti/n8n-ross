@@ -14,3 +14,9 @@ variable "n8n_encryption_key" {
   type        = string
   sensitive   = true
 }
+
+variable "allowed_ip" {
+  description = "Your IP address to allow access (get with: curl ifconfig.me)"
+  type        = string
+  default     = "0.0.0.0/0"
+}

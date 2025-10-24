@@ -12,7 +12,9 @@ usermod -a -G docker ec2-user
 curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 chmod +x /usr/local/bin/docker-compose
 
-mkdir -p /opt/n8n
+mkdir -p /opt/n8n/data
+chown -R 1000:1000 /opt/n8n/data
+
 cat > /opt/n8n/docker-compose.yml <<'EOF'
 version: '3.8'
 
@@ -34,6 +36,7 @@ services:
       - N8N_DIAGNOSTICS_ENABLED=false
       - N8N_PERSONALIZATION_ENABLED=false
       - N8N_VERSION_NOTIFICATIONS_ENABLED=false
+      - N8N_SECURE_COOKIE=false
     volumes:
       - /opt/n8n/data:/home/node/.n8n
     healthcheck:

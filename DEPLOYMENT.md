@@ -104,6 +104,8 @@ ssh_command = "ssh -i ~/.ssh/n8n-key ec2-user@XXX.XXX.XXX.XXX"
 2. Open the `n8n_url` in your browser
 3. Create your admin account
 
+**Note**: The deployment uses HTTP (not HTTPS) to minimize costs. Secure cookies are disabled (`N8N_SECURE_COOKIE=false`) to allow access via HTTP. For production use with sensitive data, consider setting up a domain with SSL/TLS.
+
 ## Management Commands
 
 ### Check n8n Status

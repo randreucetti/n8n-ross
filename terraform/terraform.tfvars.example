@@ -1,0 +1,5 @@
+aws_region = "us-east-1"
+
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAB... your-public-key-here"
+
+n8n_encryption_key = "your-32-char-hex-encryption-key-here"
